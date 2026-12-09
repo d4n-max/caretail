@@ -47,6 +47,8 @@ app/google-services.json
 
 Do not rename it. The Google services Gradle plugin reads this file and generates resources used by the app.
 
+`app/google-services.json` is local-only and ignored by Git. Keep `app/google-services.example.json` committed as the placeholder shape for new environments.
+
 ## 6. Verify default_web_client_id
 
 After adding `app/google-services.json`, build the app and confirm the generated resource exists:

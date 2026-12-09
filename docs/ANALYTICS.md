@@ -11,7 +11,8 @@ Found files:
 | File | Purpose |
 | --- | --- |
 | `app/build.gradle.kts` | Adds Firebase BoM, Firebase Auth, Firebase Analytics, and Google services plugin. |
-| `app/google-services.json` | Firebase Android app configuration. |
+| `app/google-services.json` | Local-only Firebase Android app configuration, ignored by Git. |
+| `app/google-services.example.json` | Placeholder Firebase config shape for setup documentation. |
 | `app/src/main/java/com/caretail/app/analytics/AnalyticsTracker.kt` | Central optional-safe analytics event wrapper. |
 | `app/src/main/java/com/caretail/app/data/local/database/AppContainer.kt` | Creates the shared `AnalyticsTracker`. |
 | `app/src/main/java/com/caretail/app/ui/navigation/CareTailNavGraph.kt` | Tracks screen views, onboarding, settings, and premium navigation. |
