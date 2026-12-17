@@ -29,6 +29,15 @@ Settings includes a `Care reminders` toggle. Turning it off cancels scheduled re
 - A helper exists for rescheduling edited reminders.
 - Deleting local data cancels scheduled reminder alarms before local records are removed.
 
+## Restoring Alarms After Reboot, Time Change Or Update
+
+Android clears AlarmManager alarms when the device restarts, and a clock or time zone change can leave them pointing at the wrong moment. `ReminderRestoreReceiver` (declared in the manifest with `RECEIVE_BOOT_COMPLETED`) listens for `BOOT_COMPLETED`, `MY_PACKAGE_REPLACED`, `TIME_SET` and `TIMEZONE_CHANGED`, and re-registers an alarm for every active reminder when care reminders are enabled. `ReminderRestorePlanner` decides the trigger time:
+
+- Future reminders keep their stored due time.
+- Overdue repeating reminders move to the next occurrence after "now", computed from the stored due date.
+- Overdue one-time reminders are not re-notified. They already show as overdue in the app.
+- Completed reminders are skipped.
+
 CareTail uses `setAndAllowWhileIdle` for a simple MVP implementation and does not request special exact alarm permissions.
 
 ## Repeat Behavior
@@ -53,3 +62,5 @@ Current limitation: repeat alarms are rescheduled locally by the receiver, but t
 7. Deny notification permission and confirm the reminder still saves.
 8. Turn care reminders off in Settings and confirm scheduled reminder notifications stop.
 9. Turn care reminders on in Settings and confirm future incomplete reminders are rescheduled.
+10. Create a reminder 10 minutes ahead, reboot the device, do not open CareTail, and confirm the notification still appears.
+11. Change the device time zone and confirm an upcoming reminder still fires at its local due time.

@@ -40,6 +40,7 @@ Billing Library version: `com.android.billingclient:billing:9.0.0`
 - Product details use `ProductType.SUBS` and select the matching base plan offer token.
 - Localized prices come from Google Play product details.
 - Premium test mode remains available in debug builds only.
+- The billing client is built with `enableAutoServiceReconnection()` (Billing Library 8+), so a dropped Play Billing connection is re-established on the next billing call instead of by a retry loop in `onBillingServiceDisconnected`.
 - Existing Premium gates continue to read from `PremiumManager.isPremium`.
 - Basic health notes, symptom notes, local document records, and existing care history remain available on the free tier.
 
