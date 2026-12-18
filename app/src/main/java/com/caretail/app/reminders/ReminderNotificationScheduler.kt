@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import com.caretail.app.data.local.entities.ReminderEntity
-import java.util.Calendar
 
 const val ReminderNotificationChannelId = "caretail_reminders"
 
@@ -98,22 +97,8 @@ class ReminderNotificationScheduler(
             notificationManager.createNotificationChannel(channel)
         }
 
-        fun nextRepeatDueAtMillis(dueAtMillis: Long, repeatType: String): Long? {
-            if (repeatType == "None") return null
-            val now = System.currentTimeMillis()
-            return Calendar.getInstance().apply {
-                timeInMillis = dueAtMillis
-                do {
-                    when (repeatType) {
-                        "Daily" -> add(Calendar.DAY_OF_YEAR, 1)
-                        "Weekly" -> add(Calendar.DAY_OF_YEAR, 7)
-                        "Monthly" -> add(Calendar.MONTH, 1)
-                        "Yearly" -> add(Calendar.YEAR, 1)
-                        else -> return null
-                    }
-                } while (timeInMillis <= now)
-            }.timeInMillis
-        }
+        fun nextRepeatDueAtMillis(dueAtMillis: Long, repeatType: String): Long? =
+            ReminderRestorePlanner.nextOccurrenceAfter(dueAtMillis, repeatType, System.currentTimeMillis())
 
         fun reminderIdFromIntent(intent: Intent): Long = intent.getLongExtra(ReminderExtraId, 0L)
 

@@ -59,6 +59,7 @@ Use this checklist for a fresh manual pass before sharing an MVP build.
 9. Edit reminder reschedules notification.
 10. Delete local data cancels notifications if implemented.
 11. No notification appears on first app launch.
+12. Reboot the device without opening CareTail and confirm an upcoming reminder still fires.
 
 ## 3b. Review prompt QA
 

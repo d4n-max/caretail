@@ -49,6 +49,9 @@ class BillingRepository(
                 .enableOneTimeProducts()
                 .build(),
         )
+        // Billing Library 8+: the client reconnects by itself when a call is made on a
+        // disconnected service, so we no longer retry from onBillingServiceDisconnected.
+        .enableAutoServiceReconnection()
         .build()
 
     fun startConnection() {
@@ -73,7 +76,6 @@ class BillingRepository(
                     isLoading = false,
                     errorMessage = ProductsUnavailableMessage,
                 )
-                startConnection()
             }
         })
     }
